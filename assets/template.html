@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瀚高周报 2026W23（0601-0605）</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#f0f2f5;color:#333;padding:20px}
+.container{max-width:1400px;margin:0 auto}
+.header{background:linear-gradient(135deg,#1a73e8,#0d47a1);color:#fff;padding:28px 32px;border-radius:12px;margin-bottom:20px}
+.header h1{font-size:26px;margin-bottom:6px}
+.header .meta{opacity:.85;font-size:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.kpi-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:center}
+.kpi-card .num{font-size:36px;font-weight:700;color:#1a73e8}
+.kpi-card .label{font-size:13px;color:#888;margin-top:4px}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.chart-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chart-card h3{font-size:15px;color:#444;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #1a73e8;display:inline-block}
+.chart-wrap{position:relative;height:260px}
+.chart-wrap canvas{max-height:260px}
+.content-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+.content-card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.content-card h4{font-size:14px;color:#1a73e8;margin-bottom:8px}
+.content-card .hours-tag{display:inline-block;background:#1a73e8;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-bottom:8px}
+.content-card .item{font-size:12px;color:#555;margin-bottom:4px;padding-left:8px;border-left:2px solid #e0e0e0}
+.table-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:20px}
+.table-card h3{font-size:15px;color:#444;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f5f7fa;color:#555;font-weight:600;padding:10px 8px;text-align:left;border-bottom:2px solid #e0e0e0}
+td{padding:8px;border-bottom:1px solid #eee;vertical-align:top}
+tr:hover{background:#fafbfc}
+.bar-bg{display:inline-block;height:18px;background:linear-gradient(90deg,#1a73e8,#4fc3f7);border-radius:3px;min-width:3px}
+.pct{font-size:12px;color:#888;margin-left:6px}
+.tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;margin:1px}
+.tag-review{background:#e3f2fd;color:#1565c0}
+.todo-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:20px}
+.todo-card h3{font-size:15px;color:#444;margin-bottom:12px}
+.todo-item{padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.todo-item:last-child{border:none}
+.todo-item .proj{font-weight:600;color:#333}
+.todo-item .desc{color:#666;margin-left:8px}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>瀚高周报 W23（2026/06/01 - 06/05）</h1>
+  <div class="meta">数据来源：OneDrive 瀚高周报.xlsx · 生成时间：2026-06-08</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi-card"><div class="num">41.5h</div><div class="label">总工时（日均 8.3h）</div></div>
+  <div class="kpi-card"><div class="num">13</div><div class="label">参与项目</div></div>
+  <div class="kpi-card"><div class="num">29</div><div class="label">工作记录</div></div>
+  <div class="kpi-card"><div class="num">5</div><div class="label">工作日（周一至五）</div></div>
+</div>
+
+<div class="charts-row">
+  <div class="chart-card">
+    <h3>📊 项目工时占比</h3>
+    <div class="chart-wrap"><canvas id="chartProject"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>🔧 工作类型分布</h3>
+    <div class="chart-wrap"><canvas id="chartWorkType"></canvas></div>
+  </div>
+</div>
+
+<div class="charts-row">
+  <div class="chart-card">
+    <h3>💿 产品版本分布</h3>
+    <div class="chart-wrap"><canvas id="chartVersion"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <h3>📈 每日工时</h3>
+    <div class="chart-wrap"><canvas id="chartDaily"></canvas></div>
+  </div>
+</div>
+
+<div class="content-cards">
+  <div class="content-card">
+    <h4>🥇 国能日新-蹇桂娟</h4>
+    <div class="hours-tag">9.0h · 21.7%</div>
+    <div class="item">HGHAC 3节点集群搭建（etcd+vip-manager）</div>
+    <div class="item">MySQL迁移工具和方案沟通</div>
+    <div class="item">读写分离对应用开发影响评估</div>
+    <div class="item">管理工具备份恢复问题转售后</div>
+  </div>
+  <div class="content-card">
+    <h4>🥈 大唐数科-雄安OA（V9）</h4>
+    <div class="hours-tag">7.0h · 16.9%</div>
+    <div class="item">视图同义词→存储过程调用Bug，提交OA#2431</div>
+    <div class="item">connect by CTE兼容Bug，提交OA#2452</div>
+    <div class="item">护网行动：协助修改数据库密码</div>
+    <div class="item">建议ISV加别名绕过，不阻塞项目进度</div>
+  </div>
+  <div class="content-card">
+    <h4>🥉 山东柔克-大唐集团</h4>
+    <div class="hours-tag">6.0h · 14.5%</div>
+    <div class="item">varchar→numeric隐式转换 + timestamp类型问题</div>
+    <div class="item">UTC时区问题：MySQL按UTC存储，瀚高需改时区</div>
+    <div class="item">str_to_date函数兼容（创建函数+隐式转换）</div>
+    <div class="item">适配基本完成，ISV继续跑测试</div>
+  </div>
+</div>
+
+<div class="table-card">
+  <h3>📋 全部项目工时明细</h3>
+  <table>
+    <thead><tr><th>项目</th><th style="width:70px">工时</th><th style="width:105px">占比</th><th style="width:70px">BSC</th><th>主要内容</th></tr></thead>
+    <tbody>
+      <tr><td>国能日新-蹇桂娟N829763</td><td><b>9.0h</b></td><td><div class="bar-bg" style="width:108px"></div><span class="pct">21.7%</span></td><td><span class="tag tag-review">REVIEW</span></td><td>HGHAC 3节点集群搭建（etcd+vip-manager）；MySQL迁移方案；读写分离评估</td></tr>
+      <tr><td>大唐数科-雄安OA（V9）</td><td><b>7.0h</b></td><td><div class="bar-bg" style="width:84px"></div><span class="pct">16.9%</span></td><td><span class="tag tag-review">REVIEW</span></td><td>视图同义词Bug→OA#2431；connect by CTE Bug→OA#2452；护网密码修改</td></tr>
+      <tr><td>山东柔克-大唐集团</td><td><b>6.0h</b></td><td><div class="bar-bg" style="width:72px"></div><span class="pct">14.5%</span></td><td><span class="tag tag-review">REVIEW</span></td><td>隐式转换；UTC时区修复；str_to_date兼容函数；适配基本完成</td></tr>
+      <tr><td>四方继保-郭志强N615484</td><td><b>4.0h</b></td><td><div class="bar-bg" style="width:48px"></div><span class="pct">9.6%</span></td><td>-</td><td>Power9+凝思V100打包流程#2430；备份卡住问题修复；超级用户/表空间问题</td></tr>
+      <tr><td>同智伟业-中级法院</td><td><b>4.0h</b></td><td><div class="bar-bg" style="width:48px"></div><span class="pct">9.6%</span></td><td><span class="tag tag-review">REVIEW</span></td><td>V9051安装（Ubuntu/x86/320G/64核）+大页优化；MySQL迁移工具配置并成功迁移1个库</td></tr>
+      <tr><td>国能智深-事业部</td><td><b>3.0h</b></td><td><div class="bar-bg" style="width:36px"></div><span class="pct">7.2%</span></td><td><span class="tag tag-review">REVIEW</span></td><td>容器环境count查询慢，并行参数调优缓解；容器限制无法用hghactl，下周继续</td></tr>
+      <tr><td>北京东润环能</td><td><b>2.5h</b></td><td><div class="bar-bg" style="width:30px"></div><span class="pct">6.0%</span></td><td><span class="tag tag-review">REVIEW</span></td><td>授权过期→永久授权替换；pg_cron并发报错→错开5分钟解决；生产参数优化建议</td></tr>
+      <tr><td>部门内部事项</td><td><b>2.0h</b></td><td><div class="bar-bg" style="width:24px"></div><span class="pct">4.8%</span></td><td>-</td><td>部门周例会；hg-operator培训</td></tr>
+      <tr><td>济南康养事业中心</td><td><b>1.5h</b></td><td><div class="bar-bg" style="width:18px"></div><span class="pct">3.6%</span></td><td>-</td><td>授权更新（至2026/11）；最大连接数调整为2000</td></tr>
+      <tr><td>上海卓威-Navicat</td><td><b>1.0h</b></td><td><div class="bar-bg" style="width:12px"></div><span class="pct">2.4%</span></td><td>-</td><td>HGDB9051 Windows客户端提取+SM3连接问题排查</td></tr>
+      <tr><td>沈阳岳能</td><td><b>0.5h</b></td><td><div class="bar-bg" style="width:6px"></div><span class="pct">1.2%</span></td><td>-</td><td>发送V4.5.10容器部署方案</td></tr>
+      <tr><td>山东工信厅-移动</td><td><b>0.5h</b></td><td><div class="bar-bg" style="width:6px"></div><span class="pct">1.2%</span></td><td>-</td><td>授权即将到期→更换9月授权；信息截图（去红框）</td></tr>
+      <tr><td>福氏技术-风电监控</td><td><b>0.5h</b></td><td><div class="bar-bg" style="width:6px"></div><span class="pct">1.2%</span></td><td>-</td><td>麒麟桌面管理工具使用指导</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="todo-card">
+  <h3>📌 下周待办</h3>
+  <div class="todo-item"><span class="proj">同智伟业-中级法院</span><span class="desc">继续MySQL迁移+应用联调测试</span></div>
+  <div class="todo-item"><span class="proj">大唐雄安OA</span><span class="desc">跟进OA#2431（视图同义词Bug）和OA#2452（connect by CTE Bug）修复进度</span></div>
+  <div class="todo-item"><span class="proj">国能日新</span><span class="desc">HGHAC配置完善，MySQL迁移启动</span></div>
+  <div class="todo-item"><span class="proj">国能智深</span><span class="desc">容器环境参数调优继续（hghactl问题）</span></div>
+  <div class="todo-item"><span class="proj">山东柔克</span><span class="desc">适配结果确认，跟踪测试反馈</span></div>
+</div>
+
+</div>
+
+<script>
+const colors=['#1a73e8','#34a853','#fbbc04','#ea4335','#ff6d00','#46bdc6','#7b1fa2','#c62828','#4e342e','#558b2f','#00695c','#4527a0','#bf360c'];
+
+new Chart(document.getElementById('chartProject'),{type:'doughnut',
+  data:{labels:['国能日新','大唐雄安OA','山东柔克大唐','四方继保','同智伟业中级法院','国能智深','北京东润环能','部门','其他5个'],datasets:[{data:[9,7,6,4,4,3,2.5,2,4],backgroundColor:colors}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11},padding:8}}}}
+});
+
+new Chart(document.getElementById('chartWorkType'),{type:'doughnut',
+  data:{labels:['SQL/应用适配','安装配置/运维','数据库迁移','故障处理','技术沟通/其他','授权/商务'],datasets:[{data:[14.5,7.5,7,4,5.5,3],backgroundColor:['#1a73e8','#34a853','#fbbc04','#ea4335','#7b1fa2','#ff6d00']}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11},padding:8}}}}
+});
+
+new Chart(document.getElementById('chartVersion'),{type:'doughnut',
+  data:{labels:['V4.5','V9','V4.5.7','部门/内部'],datasets:[{data:[19,14,6.5,2],backgroundColor:['#1a73e8','#34a853','#ea4335','#888']}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11},padding:8}}}}
+});
+
+new Chart(document.getElementById('chartDaily'),{type:'bar',
+  data:{labels:['周一 6/1','周二 6/2','周三 6/3','周四 6/4','周五 6/5'],datasets:[{label:'工时',data:[8,8,8.5,8.5,8.5],backgroundColor:'#1a73e8',borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:12,ticks:{callback:v=>v+'h'}}},plugins:{legend:{display:false}}}
+});
+</script>
+</body>
+</html>

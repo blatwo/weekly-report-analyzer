@@ -1,0 +1,7 @@
+# 敏感信息 - 不提交
+*.json
+*.xlsx
+*.xls
+__pycache__/
+*.pyc
+.DS_Store
